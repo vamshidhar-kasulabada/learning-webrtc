@@ -1,0 +1,12 @@
+{
+  "name": "webrtc-step2-signaling",
+  "version": "1.0.0",
+  "description": "WebSocket signaling server for a two-tab WebRTC demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

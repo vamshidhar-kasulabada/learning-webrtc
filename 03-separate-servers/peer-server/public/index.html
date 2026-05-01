@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebRTC Peer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner">
+    <div class="banner-item">
+      <span class="label">I am</span>
+      <span class="peer-name" id="peerName">…</span>
+    </div>
+    <div class="banner-item">
+      <span class="label">Signaling</span>
+      <span class="sig-url" id="sigUrl">…</span>
+    </div>
+    <div class="banner-item">
+      <span class="label">WS state</span>
+      <span class="sig-state" id="sigState">disconnected</span>
+    </div>
+  </div>
+
+  <h1>Step 3: Separate Servers</h1>
+  <p class="subtitle">
+    This page is a peer. There are <b>three independent servers</b> in this setup:
+    one signaling server (WebSocket relay) and two peer servers (one of which served you this page).
+    Open the other peer's URL in another tab or on another machine.
+  </p>
+
+  <div class="controls">
+    <button id="startBtn">1. Start Camera</button>
+    <button id="callBtn" disabled>2. Call</button>
+    <button id="hangupBtn" disabled>3. Hang Up</button>
+  </div>
+
+  <div class="videos">
+    <div class="video-box">
+      <h3>You (local)</h3>
+      <video id="videoLocal" autoplay playsinline muted></video>
+    </div>
+    <div class="video-box">
+      <h3>Them (remote)</h3>
+      <video id="videoRemote" autoplay playsinline></video>
+      <div class="state">connection: <span id="state">—</span></div>
+    </div>
+  </div>
+
+  <div class="chat">
+    <h3>Chat <span class="hint">(over data channel, P2P)</span></h3>
+    <div id="messages"></div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Type a message…" disabled>
+      <button id="sendBtn" disabled>Send</button>
+    </div>
+  </div>
+
+  <div class="log">
+    <h3>Event Log <span class="hint">(SIG = signaling server, PC = peer connection, DC = data channel)</span></h3>
+    <div id="eventLog"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

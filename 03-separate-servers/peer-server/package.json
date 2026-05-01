@@ -1,0 +1,9 @@
+{
+  "name": "webrtc-step3-peer-server",
+  "version": "1.0.0",
+  "description": "Static peer server (uses Node built-ins only)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

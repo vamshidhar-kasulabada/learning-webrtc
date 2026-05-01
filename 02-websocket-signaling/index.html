@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebRTC — WebSocket Signaling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Step 2: WebSocket Signaling</h1>
+  <p class="subtitle">
+    Open this page in <b>two browser tabs</b>. Click <b>Start Camera</b> in both,
+    then click <b>Call</b> in <b>only one</b> tab.
+  </p>
+
+  <div class="controls">
+    <button id="startBtn">1. Start Camera</button>
+    <button id="callBtn" disabled>2. Call</button>
+    <button id="hangupBtn" disabled>3. Hang Up</button>
+  </div>
+
+  <div class="videos">
+    <div class="video-box">
+      <h3>You (local)</h3>
+      <video id="videoLocal" autoplay playsinline muted></video>
+    </div>
+    <div class="video-box">
+      <h3>Them (remote)</h3>
+      <video id="videoRemote" autoplay playsinline></video>
+      <div class="state">connection: <span id="state">—</span></div>
+    </div>
+  </div>
+
+  <div class="chat">
+    <h3>Chat <span class="hint">(travels over the data channel, P2P)</span></h3>
+    <div id="messages"></div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Type a message…" disabled>
+      <button id="sendBtn" disabled>Send</button>
+    </div>
+  </div>
+
+  <div class="log">
+    <h3>Event Log <span class="hint">(SIG = over WebSocket, PC = peer connection)</span></h3>
+    <div id="eventLog"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebRTC Loopback Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>WebRTC Loopback Demo</h1>
+  <p class="subtitle">
+    Two peers (<b class="a">A</b> and <b class="b">B</b>) in one page.
+    Watch the handshake happen in the event log below.
+  </p>
+
+  <div class="controls">
+    <button id="startBtn">1. Start Camera</button>
+    <button id="callBtn" disabled>2. Connect Peers</button>
+    <button id="hangupBtn" disabled>3. Hang Up</button>
+  </div>
+
+  <div class="videos">
+    <div class="video-box">
+      <h3><span class="badge a">A</span> Peer A (local)</h3>
+      <video id="videoA" autoplay playsinline muted></video>
+      <div class="state">state: <span id="stateA">—</span></div>
+    </div>
+    <div class="video-box">
+      <h3><span class="badge b">B</span> Peer B (remote)</h3>
+      <video id="videoB" autoplay playsinline></video>
+      <div class="state">state: <span id="stateB">—</span></div>
+    </div>
+  </div>
+
+  <div class="chat">
+    <h3>Data Channel Chat</h3>
+    <p class="hint">
+      This text travels through an <b>RTCDataChannel</b> — a separate P2P pipe from the video.
+      Try sending messages in both directions.
+    </p>
+    <div id="messages"></div>
+    <div class="chat-input">
+      <input id="chatInputA" type="text" placeholder="Type as Peer A…" disabled>
+      <button id="sendBtnA" disabled>Send as A</button>
+    </div>
+    <div class="chat-input">
+      <input id="chatInputB" type="text" placeholder="Type as Peer B…" disabled>
+      <button id="sendBtnB" disabled>Send as B</button>
+    </div>
+  </div>
+
+  <div class="log">
+    <h3>Event Log <span class="hint">(every WebRTC event, in order)</span></h3>
+    <div id="eventLog"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
